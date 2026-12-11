@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T4 - Chuyển đổi Dark Mode</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f5f9; color: #1f2937; margin: 0; padding: 24px; transition: background .3s, color .3s; }
+  .card { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 10px; padding: 24px 28px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .info { font-size: 14px; color: #555; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; margin-bottom: 16px; }
+  h1 { font-size: 22px; color: #4c1d95; margin: 0 0 6px; }
+  .desc { color: #444; margin: 0 0 18px; line-height: 1.5; }
+  button { background: #7c3aed; color: #fff; border: none; padding: 9px 18px; border-radius: 6px; font-size: 15px; cursor: pointer; }
+  button:hover { background: #6d28d9; }
+  input { padding: 8px 10px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 6px; }
+  .result { margin-top: 16px; font-size: 18px; font-weight: bold; color: #065f46; }
+  body.dark { background: #0f172a; color: #e2e8f0; }
+  body.dark .card { background: #1e293b; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+  body.dark h1 { color: #93c5fd; }
+  body.dark .desc, body.dark .info { color: #cbd5e1; border-color: #334155; }
+  body.dark .result { color: #fcd34d; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="info">Họ tên: <b>Nguyễn Bình Phước</b> &nbsp;|&nbsp; MSSV: <b>231A010795</b> &nbsp;|&nbsp; Bài tập 39 - Thực hành Tổng hợp</div>
+  <h1>T4. Chuyển đổi Dark Mode</h1>
+  <p class="desc">Dùng classList.toggle() để thêm/xóa class "dark" trên thẻ &lt;body&gt;, chuyển giữa giao diện sáng và tối.</p>
+  <button onclick="toggleDarkMode()">Bật / tắt Dark Mode</button>
+  <p class="result" id="status">Đang dùng: Giao diện SÁNG</p>
+</div>
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+    const isDark = document.body.classList.contains("dark");
+    document.getElementById("status").textContent =
+        "Đang dùng: Giao diện " + (isDark ? "TỐI" : "SÁNG");
+}
+</script>
+</body>
+</html>

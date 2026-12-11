@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClinicCare - Lịch hẹn của tôi</title>
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main>
+        <div class="container">
+            <div class="page-title">
+                <h1>Lịch hẹn của tôi</h1>
+                <p>Bệnh nhân nhập số điện thoại đã dùng khi đặt lịch để xem lại, đổi giờ khám, hủy lịch hoặc in phiếu hẹn.</p>
+            </div>
+
+            <div class="lookup-layout">
+                <section class="card lookup-form">
+                    <h2>Tra cứu</h2>
+                    <form id="lookup-form" novalidate>
+                        <div class="form-group">
+                            <label for="lookup-phone">Số điện thoại <span class="req">*</span></label>
+                            <input type="tel" id="lookup-phone" maxlength="10" placeholder="VD: 0901234567">
+                            <div class="error-msg"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="lookup-code">Mã lịch hẹn (không bắt buộc)</label>
+                            <input type="text" id="lookup-code" placeholder="VD: CC-1234-20122026">
+                            <div class="error-msg"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%">Tra cứu</button>
+                    </form>
+                    <img src="images/khoa-noi.jpg" alt="Tra cứu lịch hẹn" class="lookup-img">
+                </section>
+
+                <section>
+                    <div id="lookup-result" class="card">
+                        <p class="hint">Nhập số điện thoại rồi bấm <b>Tra cứu</b> để xem các lịch hẹn của bạn.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Vùng phiếu hẹn để in -->
+    <div id="print-area"></div>
+
+    <script src="js/common.js"></script>
+    <script src="js/tracuu.js"></script>
+</body>
+</html>

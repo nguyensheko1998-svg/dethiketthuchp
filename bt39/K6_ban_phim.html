@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K6 - Xử Lý Sự Kiện Bàn Phím</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f5f9; color: #1f2937; margin: 0; padding: 24px; transition: background .3s, color .3s; }
+  .card { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 10px; padding: 24px 28px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .info { font-size: 14px; color: #555; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; margin-bottom: 16px; }
+  h1 { font-size: 22px; color: #4c1d95; margin: 0 0 6px; }
+  .desc { color: #444; margin: 0 0 18px; line-height: 1.5; }
+  button { background: #7c3aed; color: #fff; border: none; padding: 9px 18px; border-radius: 6px; font-size: 15px; cursor: pointer; }
+  button:hover { background: #6d28d9; }
+  input { padding: 8px 10px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 6px; }
+  .result { margin-top: 16px; font-size: 18px; font-weight: bold; color: #065f46; }
+  #stage { position: relative; height: 300px; border: 2px solid #cbd5e1; border-radius: 8px; background: #f8fafc; overflow: hidden; }
+  #moving-box { position: absolute; left: 50%; top: 120px; width: 70px; height: 70px; margin-left: -35px;
+                background: #16a34a; border-radius: 8px; transition: transform .1s; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="info">Họ tên: <b>Nguyễn Bình Phước</b> &nbsp;|&nbsp; MSSV: <b>231A010795</b> &nbsp;|&nbsp; Bài tập 39 - Thực hành Tổng hợp</div>
+  <h1>K6. Xử Lý Sự Kiện Bàn Phím</h1>
+  <p class="desc">Lắng nghe sự kiện keydown: phím mũi tên LÊN dịch khối &lt;div&gt; lên trên, phím mũi tên XUỐNG dịch khối xuống dưới.</p>
+  <p>Bấm phím <b>↑</b> hoặc <b>↓</b> trên bàn phím.</p>
+  <div id="stage"><div id="moving-box"></div></div>
+  <p class="result" id="info">Phím vừa bấm: (chưa có) | Độ dời y = 0px</p>
+</div>
+<script>
+let y = 0;
+const step = 10;
+
+window.addEventListener("keydown", function (e) {
+    const box = document.getElementById("moving-box");
+    if (e.key === "ArrowUp") {
+        y -= step;
+    } else if (e.key === "ArrowDown") {
+        y += step;
+    } else {
+        return;
+    }
+    e.preventDefault();                 // không cho trang bị cuộn
+    y = Math.max(-120, Math.min(y, 110)); // không cho khối ra khỏi khung
+    box.style.transform = "translateY(" + y + "px)";
+    document.getElementById("info").textContent =
+        "Phím vừa bấm: " + e.key + " | Độ dời y = " + y + "px";
+});
+</script>
+</body>
+</html>

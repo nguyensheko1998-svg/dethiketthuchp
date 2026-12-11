@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClinicCare - Đặt lịch khám bệnh</title>
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main>
+        <div class="container">
+            <section class="hero">
+                <img src="images/banner.jpg" alt="Phòng khám ClinicCare">
+                <div class="hero-text">
+                    <h1>ClinicCare - Khám bệnh không chờ đợi</h1>
+                    <p>Đặt lịch khám tại các khoa Nội, Ngoại, Nhi, Răng Hàm Mặt chỉ trong một phút và tự tra cứu lịch hẹn mọi lúc.</p>
+                </div>
+            </section>
+
+            <div class="booking-layout">
+                <!-- Form đặt lịch -->
+                <section class="card">
+                    <h2>Thông tin đặt lịch khám</h2>
+                    <form id="booking-form" novalidate>
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label for="fullname">Họ tên bệnh nhân <span class="req">*</span></label>
+                                <input type="text" id="fullname" placeholder="VD: Nguyễn Văn An">
+                                <div class="error-msg"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Số điện thoại <span class="req">*</span></label>
+                                <input type="tel" id="phone" maxlength="10" placeholder="VD: 0901234567">
+                                <div class="error-msg"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email <span class="req">*</span></label>
+                                <input type="email" id="email" placeholder="VD: an.nguyen@gmail.com">
+                                <div class="error-msg"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="department">Khoa khám <span class="req">*</span></label>
+                                <select id="department">
+                                    <option value="">-- Chọn khoa --</option>
+                                    <option value="Nội">Khoa Nội</option>
+                                    <option value="Ngoại">Khoa Ngoại</option>
+                                    <option value="Nhi">Khoa Nhi</option>
+                                    <option value="Răng Hàm Mặt">Khoa Răng Hàm Mặt</option>
+                                </select>
+                                <div class="error-msg"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="date">Ngày khám <span class="req">*</span></label>
+                                <input type="date" id="date">
+                                <div class="error-msg"></div>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="time">Khung giờ khám <span class="req">*</span></label>
+                                <select id="time">
+                                    <option value="">-- Chọn giờ khám --</option>
+                                </select>
+                                <div class="hint">Sáng: 08:00 - 11:30 &nbsp;|&nbsp; Chiều: 13:30 - 17:00</div>
+                                <div class="error-msg"></div>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="symptoms">Triệu chứng bệnh <span class="req">*</span></label>
+                                <textarea id="symptoms" placeholder="Mô tả ngắn các triệu chứng bạn đang gặp..."></textarea>
+                                <div class="error-msg"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Đặt lịch</button>
+                            <button type="reset" class="btn btn-outline">Nhập lại</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Thông tin phòng khám -->
+                <aside>
+                    <section class="card info-box">
+                        <h2>Giờ làm việc</h2>
+                        <ul class="hours">
+                            <li><span>Thứ 2 - Chủ nhật</span><b>Cả tuần</b></li>
+                            <li><span>Buổi sáng</span><b>08:00 - 11:30</b></li>
+                            <li><span>Buổi chiều</span><b>13:30 - 17:00</b></li>
+                            <li><span>Hotline</span><b>1900 1234</b></li>
+                        </ul>
+                    </section>
+                    <section class="card">
+                        <h2>Chuyên khoa</h2>
+                        <div class="dept-list">
+                            <div class="dept"><img src="images/khoa-noi.jpg" alt="Khoa Nội"><p>Khoa Nội</p></div>
+                            <div class="dept"><img src="images/khoa-ngoai.jpg" alt="Khoa Ngoại"><p>Khoa Ngoại</p></div>
+                            <div class="dept"><img src="images/khoa-nhi.jpg" alt="Khoa Nhi"><p>Khoa Nhi</p></div>
+                            <div class="dept"><img src="images/khoa-rhm.jpg" alt="Khoa Răng Hàm Mặt"><p>Răng Hàm Mặt</p></div>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/common.js"></script>
+    <script src="js/datlich.js"></script>
+</body>
+</html>

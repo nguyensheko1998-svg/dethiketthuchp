@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K7 - Hiệu Ứng Parallax Scrolling</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f5f9; color: #1f2937; margin: 0; padding: 24px; transition: background .3s, color .3s; }
+  .card { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 10px; padding: 24px 28px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .info { font-size: 14px; color: #555; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; margin-bottom: 16px; }
+  h1 { font-size: 22px; color: #4c1d95; margin: 0 0 6px; }
+  .desc { color: #444; margin: 0 0 18px; line-height: 1.5; }
+  button { background: #7c3aed; color: #fff; border: none; padding: 9px 18px; border-radius: 6px; font-size: 15px; cursor: pointer; }
+  button:hover { background: #6d28d9; }
+  input { padding: 8px 10px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 6px; }
+  .result { margin-top: 16px; font-size: 18px; font-weight: bold; color: #065f46; }
+  .card { max-width: 900px; }
+  .hero { position: relative; height: 420px; overflow: hidden; border-radius: 10px; }
+  #parallax-bg { position: absolute; left: 0; top: -150px; width: 100%; height: 720px;
+       background: linear-gradient(180deg, #0ea5e9 0%, #7dd3fc 45%, #fde68a 70%, #16a34a 71%, #15803d 100%); }
+  .sun { position: absolute; left: 70%; top: 300px; width: 90px; height: 90px; border-radius: 50%; background: #facc15; box-shadow: 0 0 40px #fde047; }
+  .hill { position: absolute; bottom: 0; border-radius: 50% 50% 0 0; background: #166534; }
+  .hero-text { position: relative; z-index: 2; color: #fff; text-align: center; padding-top: 160px; text-shadow: 0 2px 6px rgba(0,0,0,.5); }
+  .hero-text h2 { font-size: 34px; margin: 0; }
+  .content p { line-height: 1.7; }
+  #scroll-info { position: fixed; right: 16px; bottom: 16px; background: #4c1d95; color: #fff; padding: 8px 12px; border-radius: 6px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="info">Họ tên: <b>Nguyễn Bình Phước</b> &nbsp;|&nbsp; MSSV: <b>231A010795</b> &nbsp;|&nbsp; Bài tập 39 - Thực hành Tổng hợp</div>
+  <h1>K7. Hiệu Ứng Parallax Scrolling</h1>
+  <p class="desc">Dùng JavaScript cho ảnh nền cuộn chậm hơn nội dung (0.5 lần), tạo hiệu ứng thị sai (parallax).</p>
+  <div class="hero">
+    <div id="parallax-bg">
+      <div class="sun"></div>
+      <div class="hill" style="left:-10%; width:60%; height:260px;"></div>
+      <div class="hill" style="left:40%; width:80%; height:200px; background:#14532d;"></div>
+    </div>
+    <div class="hero-text"><h2>Parallax Scrolling</h2><p>Cuộn trang xuống để thấy nền chạy chậm hơn chữ</p></div>
+  </div>
+  <div class="content">
+    <h3>Nội dung trang</h3>
+    <p>Hiệu ứng parallax (thị sai) làm cho lớp nền di chuyển với tốc độ khác lớp nội dung. Khi người dùng cuộn trang, chữ trôi lên với tốc độ bình thường, còn ảnh nền chỉ di chuyển bằng một nửa, tạo cảm giác có chiều sâu.</p>
+    <p>Cách làm: lắng nghe sự kiện scroll của window, lấy giá trị window.scrollY rồi gán cho ảnh nền thuộc tính transform: translateY(scrollY * 0.5).</p>
+    <p>Đoạn văn này được thêm vào để trang đủ dài, có thể cuộn và quan sát hiệu ứng.</p>
+    <div style="height:700px"></div>
+  </div>
+  <div id="scroll-info">scrollY = 0px | nền dời 0px</div>
+</div>
+<script>
+window.addEventListener("scroll", function () {
+    const scrolled = window.scrollY;
+    const parallax = document.getElementById("parallax-bg");
+    const offset = scrolled * 0.5;      // nền cuộn với tốc độ 0.5 lần
+    parallax.style.transform = "translateY(" + offset + "px)";
+    document.getElementById("scroll-info").textContent =
+        "scrollY = " + Math.round(scrolled) + "px | nền dời " + Math.round(offset) + "px";
+});
+</script>
+</body>
+</html>
